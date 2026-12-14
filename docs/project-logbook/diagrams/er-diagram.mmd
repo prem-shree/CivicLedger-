@@ -1,0 +1,16 @@
+%% Source for the ER diagram embedded in docs/database-design.md
+erDiagram
+  roles ||--o{ users : has
+  users ||--o| collectors : "is a"
+  users ||--o{ properties : owns
+  wards ||--o{ properties : contains
+  collectors ||--o{ collector_wards : assigned
+  wards ||--o{ collector_wards : covers
+  collectors ||--o{ collector_devices : registers
+  collector_devices ||--o| signing_keys : "has public key"
+  properties ||--o{ tax_assessments : assessed
+  tax_assessments ||--o{ transactions : "paid by"
+  transactions ||--o{ digital_receipts : evidenced
+  signing_keys ||--o{ digital_receipts : signs
+  collectors ||--o{ sync_records : submits
+  sync_records }o--o| transactions : "resulted in"
